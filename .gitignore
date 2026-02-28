@@ -1,0 +1,57 @@
+# Ignore Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
+.m2/
+
+# Ignore IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+*.iws
+*.ipr
+
+# Ignore Eclipse
+.classpath
+.project
+.settings/
+.c9/
+*.launch
+.scalabag
+
+# Ignore Gradle
+.gradle
+build/
+gradle-app.setting
+
+# Ignore Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Ignore Environment
+.env
+.env.local
+.env.*.local
+
+# Ignore Logs
+logs/
+*.log
+
+# Ignore Database
+*.db
+*.sqlite
+*.h2.db
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: isaac-treinos-api
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  security:
+    user:
+      name: admin
+      password: admin123
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# JWT Configuration
+jwt:
+  secret:${JWT_SECRET:SecretKey123456789SecretKey123456789SecretKey123456789}
+  expiration: 86400000 # 24 hours
+
+# Payment Configuration
+stripe:
+  api-key: ${STRIPE_API_KEY:your_stripe_key_here}
+
+# OpenAI Configuration
+openai:
+  api-key: ${OPENAI_API_KEY:your_openai_key_here}
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.isaactreinos: DEBUG
