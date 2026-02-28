@@ -28,9 +28,11 @@ public class Class {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Builder.Default
     @Column(nullable = false)
     private Integer maxStudents = 8;
 
+    @Builder.Default
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "class_students",
@@ -45,6 +47,7 @@ public class Class {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
+    @Builder.Default
     private Boolean active = true;
 
     @PrePersist

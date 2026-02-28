@@ -10,8 +10,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -19,7 +17,6 @@ public class ClassService {
 
     private final ClassRepository classRepository;
     private final UserRepository userRepository;
-    private final UserService userService;
 
     public Class createClass(CreateClassRequest request) {
         Class newClass = Class.builder()
@@ -67,10 +64,6 @@ public class ClassService {
     }
 
     public ClassDTO convertToDTO(Class classEntity) {
-        Set<String> studentIds = classEntity.getStudents().stream()
-                .map(user -> user.getId().toString())
-                .collect(Collectors.toSet());
-
         return ClassDTO.builder()
                 .id(classEntity.getId())
                 .name(classEntity.getName())

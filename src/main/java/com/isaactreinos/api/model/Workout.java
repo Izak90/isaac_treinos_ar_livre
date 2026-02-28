@@ -42,6 +42,7 @@ public class Workout {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
+    @Builder.Default
     private Boolean active = true;
 
     @PrePersist

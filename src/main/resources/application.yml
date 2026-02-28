@@ -1,23 +1,30 @@
 spring:
   application:
     name: isaac-treinos-api
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: false
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.H2Dialect
-        format_sql: true
-  h2:
-    console:
-      enabled: true
   datasource:
     url: jdbc:h2:mem:testdb
     driverClassName: org.h2.Driver
     username: sa
     password:
-
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 10
+        dialect: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+  sql:
+    init:
+      mode: never
   security:
     user:
       name: admin
@@ -30,8 +37,8 @@ server:
 
 # JWT Configuration
 jwt:
-  secret:${JWT_SECRET:SecretKey123456789SecretKey123456789SecretKey123456789}
-  expiration: 86400000 # 24 hours
+  secret: ${JWT_SECRET:SecretKey123456789SecretKey123456789SecretKey123456789}
+  expiration: 86400000
 
 # Payment Configuration
 stripe:
@@ -46,3 +53,19 @@ logging:
   level:
     root: INFO
     com.isaactreinos: DEBUG
+
+Workflow seu projeto:
+  Discovery:
+    - Product Owner: Define "O que"
+    - Tech Lead: Decide arquitetura
+    
+  Spec Creation:
+    - QA/BA: Cria spec detalhada (como Functional Analyst)
+    - Valida com Product Owner
+    
+  Implementation:
+    - Backend Dev: Implementa Java/Spring (como um "Backend Agent")
+    - Frontend Dev: Implementa UI (como Vue Developer)
+    
+  Quality:
+    - Code Review: Valida contra standards (como Code Reviewer)

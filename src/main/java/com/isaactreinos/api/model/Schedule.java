@@ -38,6 +38,7 @@ public class Schedule {
     @Column(nullable = false)
     private String location;
 
+    @Builder.Default
     private Boolean active = true;
 
 }

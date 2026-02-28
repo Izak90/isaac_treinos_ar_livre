@@ -1,7 +1,6 @@
 package com.isaactreinos.api.repository;
 
 import com.isaactreinos.api.model.Subscription;
-import com.isaactreinos.api.model.SubscriptionType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

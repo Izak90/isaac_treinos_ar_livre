@@ -35,6 +35,7 @@ public class Subscription {
     @Column(nullable = false)
     private Double monthlyFee;
 
+    @Builder.Default
     @Column(nullable = false)
     private Boolean isPaid = false;
 
@@ -52,6 +53,7 @@ public class Subscription {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
+    @Builder.Default
     private Boolean active = true;
 
     @PrePersist
